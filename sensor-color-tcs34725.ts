@@ -1,3 +1,4 @@
+//ALICANTE MAKER LAB BY CREA TU MUNDO
 // Extensión para el sensor de color TCS34725 (I2C) con LED controlable.
 // Pensada para clase: pocos bloques, nombres claros y código sencillo.
 //
