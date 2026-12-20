@@ -6,7 +6,7 @@
 //   LED -> un pin digital de la micro:bit (por ejemplo P0)
 
 //% weight=100 color=#E65100 icon="\uf043" block="Sensor de color"
-//% groups='["Básicos","Colores de Lego","Detectar objetos","Más"]'
+//% groups='["Básicos","Colores básicos","Detectar objetos","Más"]'
 namespace sensorcolor {
 
     // ---------- Datos del sensor ----------
@@ -17,7 +17,7 @@ namespace sensorcolor {
     const REG_CONTROL = 0x0F      // ganancia (sensibilidad)
     const REG_DATOS = 0x14        // aquí empiezan los datos: C, R, G, B (2 bytes cada uno)
 
-    // ---------- Umbrales para los colores de Lego ----------
+    // ---------- Umbrales para los colores básicos ----------
     // Son porcentajes (0 a 100). Si un color no se detecta bien, se pueden cambiar aquí.
     const ROJO_MINIMO = 50        // el rojo debe pasar de este porcentaje...
     const ROJO_VERDE_MAXIMO = 30  // ...y el verde quedarse por debajo de este
@@ -27,7 +27,7 @@ namespace sensorcolor {
     const AMARILLO_AZUL_MAXIMO = 22   // ...y el azul es bajo
 
     // ---------- Opciones de los bloques ----------
-    enum Canal {
+    export enum Canal {
         //% block="rojo"
         Rojo = 2,
         //% block="verde"
@@ -38,7 +38,7 @@ namespace sensorcolor {
         Claridad = 0
     }
 
-    enum ColorRGB {
+    export enum ColorRGB {
         //% block="rojo"
         Rojo = 2,
         //% block="verde"
@@ -47,7 +47,7 @@ namespace sensorcolor {
         Azul = 6
     }
 
-    enum ColorLego {
+    export enum ColorBasico {
         //% block="rojo"
         Rojo,
         //% block="verde"
@@ -58,14 +58,14 @@ namespace sensorcolor {
         Amarillo
     }
 
-    enum EstadoLED {
+    export enum EstadoLED {
         //% block="encendido"
         Encendido,
         //% block="apagado"
         Apagado
     }
 
-    enum Ganancia {
+    export enum Ganancia {
         //% block="x1 (mucha luz)"
         X1 = 0,
         //% block="x4"
@@ -76,7 +76,7 @@ namespace sensorcolor {
         X60 = 3
     }
 
-    enum Tiempo {
+    export enum Tiempo {
         //% block="24 ms (rápido)"
         T24 = 0xF6,
         //% block="50 ms"
@@ -194,23 +194,23 @@ namespace sensorcolor {
         return p[2]
     }
 
-    // ---------- Colores de Lego ----------
+    // ---------- Colores básicos ----------
 
     //% block="¿el color es %color?"
-    //% group="Colores de Lego" weight=60
-    export function esColor(color: ColorLego): boolean {
+    //% group="Colores básicos" weight=60
+    export function esColor(color: ColorBasico): boolean {
         let p = leerPorcentajes()
         let rojo = p[0]
         let verde = p[1]
         let azul = p[2]
 
-        if (color == ColorLego.Rojo) {
+        if (color == ColorBasico.Rojo) {
             return rojo > ROJO_MINIMO && verde < ROJO_VERDE_MAXIMO
         }
-        if (color == ColorLego.Verde) {
+        if (color == ColorBasico.Verde) {
             return verde > VERDE_MINIMO
         }
-        if (color == ColorLego.Azul) {
+        if (color == ColorBasico.Azul) {
             return azul > AZUL_MINIMO
         }
         // Amarillo: rojo y verde altos, azul bajo
