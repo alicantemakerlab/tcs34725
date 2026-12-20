@@ -1,0 +1,14 @@
+{
+    "name": "sensor-color-tcs34725",
+    "version": "0.0.1",
+    "description": "Sensor de color TCS34725 con LED controlable",
+    "dependencies": {
+        "core": "*",
+        "microbit": "*"
+    },
+    "files": [
+        "README.md",
+        "sensor-color-tcs34725.ts"
+    ],
+    "public": true
+}
